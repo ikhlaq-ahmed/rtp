@@ -1,0 +1,17 @@
+* Queues of the RTP service and the rights of the developer "app" user on them.
+* Run by the IBM MQ container at every start (docker-compose.yml); REPLACE keeps it idempotent.
+* Names match application.properties (rtp.payment.queue, rtp.outcome.queue, rtp.outcome.dlq-l1/l2).
+
+* pain.001 to the Payment App: up to 1,000 Payments per message, well under 4 MB (the queue manager default).
+DEFINE QLOCAL('RTP.PAIN001.OUT') MAXMSGL(4194304) MAXDEPTH(50000) DEFPSIST(YES) REPLACE
+
+* pain.002 from the Payment App. No broker backout threshold: the service counts deliveries itself and moves a
+* message to its own dead-letter queues after rtp.outcome.max-deliveries (ADR-0012). Keep BOTHRESH unset or above it.
+DEFINE QLOCAL('RTP.PAIN002.IN') MAXMSGL(4194304) MAXDEPTH(50000) DEFPSIST(YES) BOTHRESH(0) REPLACE
+
+* Dead letters: L1 retries exhausted (replayable), L2 terminal (with an exception case).
+DEFINE QLOCAL('RTP.PAIN002.DLQ.L1') MAXMSGL(4194304) MAXDEPTH(50000) DEFPSIST(YES) REPLACE
+DEFINE QLOCAL('RTP.PAIN002.DLQ.L2') MAXMSGL(4194304) MAXDEPTH(50000) DEFPSIST(YES) REPLACE
+
+* The developer configuration only lets "app" use DEV.** queues; give it the RTP queues as well.
+SET AUTHREC PROFILE('RTP.**') OBJTYPE(QUEUE) PRINCIPAL('app') AUTHADD(BROWSE,GET,INQ,PUT,DSP)

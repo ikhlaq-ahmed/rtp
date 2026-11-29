@@ -1,0 +1,69 @@
+# PostgreSQL and IBM MQ for running the RTP service against real infrastructure on one machine.
+#
+#   docker compose up -d                 # both
+#   docker compose up -d postgres        # just the database
+#   docker compose down                  # stop (data stays in the volumes); add -v to delete it
+#
+# Credentials and names come from the project's .env (Docker Compose reads it automatically), so the service and
+# the containers agree. To point the service at them, set in .env:
+#   RTP_DB_VENDOR=postgresql   RTP_DB_PORT=5432   (plus RTP_DB_USER / RTP_DB_PASSWORD)
+#   RTP_MQ_TRANSPORT=ibmmq     RTP_MQ_PORT=1414   RTP_MQ_QUEUE_MANAGER=QM1   RTP_MQ_CHANNEL=DEV.APP.SVRCONN
+#   RTP_MQ_USER=app            RTP_MQ_PASSWORD=...
+# then restart the service (Control -> Connections -> Restart). Flyway creates the tables on the first start.
+#
+# The workbench's simulated Payment App talks STOMP to the built-in broker only: with IBM MQ, something else has to
+# answer the pain.001 on RTP.PAIN001.OUT with a pain.002 on RTP.PAIN002.IN (MQ Explorer, the web console, a script).
+
+name: rtp
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: rtp-postgres
+    environment:
+      POSTGRES_DB: ${RTP_DB_NAME:-rtp}
+      POSTGRES_USER: ${RTP_DB_USER:-rtp}
+      POSTGRES_PASSWORD: ${RTP_DB_PASSWORD:?Set RTP_DB_PASSWORD in .env}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      # 5432 on the host (RTP_DB_PORT): stop a PostgreSQL installed locally on 5432 before starting this one
+      - "${RTP_DB_PORT:-5432}:5432"
+    volumes:
+      - rtp-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  ibmmq:
+    # IBM MQ Advanced for Developers: free for development, not for production (LICENSE=accept below).
+    # Same version as the client in pom.xml (ibm-mq.version). The image is published for amd64 (and arm64 from 9.3).
+    image: icr.io/ibm-messaging/mq:9.4.1.0-r1
+    container_name: rtp-ibmmq
+    environment:
+      LICENSE: accept
+      MQ_QMGR_NAME: ${RTP_MQ_QUEUE_MANAGER:-QM1}
+      # The developer configuration: channel DEV.APP.SVRCONN, user "app" for applications, "admin" for the console.
+      MQ_DEV: "true"
+      MQ_APP_PASSWORD: ${RTP_MQ_PASSWORD:?Set RTP_MQ_PASSWORD in .env}
+      MQ_ADMIN_PASSWORD: ${RTP_MQ_ADMIN_PASSWORD:-${RTP_MQ_PASSWORD}}
+    ports:
+      - "${RTP_MQ_PORT:-1414}:1414"     # client connections (the service)
+      - "${RTP_MQ_CONSOLE_PORT:-9443}:9443"   # web console: https://localhost:9443/ibmmq/console (admin)
+    volumes:
+      - rtp-mqdata:/mnt/mqm
+      # Runs at every start: the service's queues and the app user's rights on them (idempotent, REPLACE).
+      - ./docker/mq/20-rtp.mqsc:/etc/mqm/20-rtp.mqsc:ro
+    healthcheck:
+      test: ["CMD", "chkmqhealthy"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  rtp-pgdata:
+  rtp-mqdata:
