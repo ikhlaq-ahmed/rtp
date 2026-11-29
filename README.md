@@ -103,6 +103,21 @@ RTP_DB_USER=postgres
 RTP_DB_PASSWORD=...
 ```
 
+### PostgreSQL and IBM MQ in Docker (optional)
+
+`docker-compose.yml` starts PostgreSQL 18 and IBM MQ 9.4 for developers (queue manager `QM1`). The queues and the `app` user's rights come from `docker/mq/20-rtp.mqsc`. Both read their credentials from `.env`.
+
+```bash
+docker compose up -d          # needs RTP_DB_PASSWORD and RTP_MQ_PASSWORD in .env
+docker compose down           # stop; add -v to delete their data
+```
+
+Then set the following in `.env` and restart the service:
+- `RTP_DB_VENDOR=postgresql` and `RTP_DB_PORT=5432`. The container uses host port 5432, so stop a locally installed PostgreSQL first.
+- `RTP_MQ_TRANSPORT=ibmmq`, `RTP_MQ_USER=app`, `RTP_MQ_CHANNEL=DEV.APP.SVRCONN`.
+
+The MQ web console is at https://localhost:9443/ibmmq/console (user `admin`). The simulated Payment App only talks to the built-in broker, so with IBM MQ something else has to answer the pain.001. The developer edition of IBM MQ is free for development only.
+
 ### Workbench environment variables
 
 All optional; the defaults match the local profile.
