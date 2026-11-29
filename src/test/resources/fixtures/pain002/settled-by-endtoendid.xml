@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Settlement without our InstrId echoed: matched on OrgnlPmtInfId + OrgnlEndToEndId (ADR-0003). -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.002.001.03">
+  <CstmrPmtStsRpt>
+    <GrpHdr>
+      <MsgId>PAYAPP-STS-0003</MsgId>
+      <CreDtTm>2026-11-28T15:30:00</CreDtTm>
+    </GrpHdr>
+    <OrgnlGrpInfAndSts>
+      <OrgnlMsgId>0193A1B2C3D4E5F60718293A4B5C6D7E</OrgnlMsgId>
+      <OrgnlMsgNmId>pain.001.001.03</OrgnlMsgNmId>
+    </OrgnlGrpInfAndSts>
+    <OrgnlPmtInfAndSts>
+      <OrgnlPmtInfId>PMTINF-B</OrgnlPmtInfId>
+      <TxInfAndSts>
+        <OrgnlEndToEndId>INV-2026-0003</OrgnlEndToEndId>
+        <TxSts>ACSC</TxSts>
+      </TxInfAndSts>
+    </OrgnlPmtInfAndSts>
+  </CstmrPmtStsRpt>
+</Document>

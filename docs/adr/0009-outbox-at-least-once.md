@@ -1,0 +1,5 @@
+# Outbound messages are delivered at least once; receivers dedupe on MsgId
+
+Every outbound message (pain.001 now, pain.014 from Phase 7) is first written to the `outbox` table, in the same transaction as the status change that caused it. `OutboxPublisher` then sends it and marks the row published in a separate step. If the process crashes between the send and the mark, the message is sent again. We accept this rather than use a distributed (XA) transaction across MSSQL and IBM MQ, which would couple the database to the broker and is poorly supported.
+
+The receiver must therefore treat a repeated MsgId as a duplicate. Every message carries it twice: in GrpHdr/MsgId and in the `rtpMessageId` JMS property. **The Payment App team needs to confirm it dedupes pain.001 on MsgId.** A failed send is retried with exponential backoff (10 s doubling, capped at 10 min). After `max-attempts` the row is marked `failed_at` and a TERMINAL_ERROR exception case is opened. It is never dropped silently, and it is never retried automatically after that.

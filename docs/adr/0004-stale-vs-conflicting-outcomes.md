@@ -1,0 +1,3 @@
+# Stale Outcomes are recorded, Conflicting Outcomes raise an exception
+
+The state machine rejects invalid transitions loudly, but a pain.002 that arrives late is normal under MQ, not a bug. Outcomes are ranked ACTC < ACSC | RJCT. If a pain.002 ranks at or below the Payment's current status, it is a Stale Outcome: we store it as `SUPERSEDED` without attempting a transition, and it doesn't go to a DLQ. If it contradicts a final status (RJCT after ACSC, or the reverse), it is a Conflicting Outcome: the transition is rejected, an exception case is opened, and the RTP keeps its status. Treating every late ACTC as an error would flood the L2 DLQ with noise. Silently ignoring contradictions would break the "no silent drops" rule.

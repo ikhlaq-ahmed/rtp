@@ -1,0 +1,5 @@
+# Fast tests run on H2 and embedded Artemis; real infrastructure is a separate profile
+
+Docker isn't available on developer machines, so Testcontainers can't provide MSSQL or IBM MQ. The default test suite runs on H2 in MSSQL compatibility mode and an embedded Artemis JMS broker, which sit behind our own `MessageSender` interface. An `it-real` Maven profile runs the same integration tests against a shared MSSQL and IBM MQ. Flyway migrations must therefore stay in MSSQL syntax that H2 also accepts. Anything MSSQL-only, such as locking hints or `OUTPUT` clauses, has to be covered by the `it-real` profile.
+
+**As built (Phase 8).** `./mvnw verify -Pit-real` swaps the embedded broker for an IBM MQ ConnectionFactory (`src/it-real/java`, standing in for the company framework's) and H2 for SQL Server. Everything is configured through `RTP_IT_*` environment variables. It runs only tests tagged `it-real`: an end-to-end flow whose size is set by `RTP_IT_RTPS` (100 by default, 10000 for the load run). **These migrations have not yet run on a real SQL Server.** The first `it-real` run is the check.

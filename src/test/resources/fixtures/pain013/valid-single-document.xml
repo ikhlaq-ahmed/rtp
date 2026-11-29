@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One pain.013 Document, two PmtInf blocks, three RTPs. Two RTPs share EndToEndId E2E-1 (allowed: it is not unique). -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.013.001.07">
+  <CdtrPmtActvtnReq>
+    <GrpHdr>
+      <MsgId>FIX-SINGLE-0001</MsgId>
+      <CreDtTm>2026-11-28T09:00:00+01:00</CreDtTm>
+      <NbOfTxs>3</NbOfTxs>
+      <CtrlSum>60.50</CtrlSum>
+      <InitgPty>
+        <Nm>Creditor Ltd</Nm>
+        <Id><OrgId><AnyBIC>CRDTFRPPXXX</AnyBIC></OrgId></Id>
+      </InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>FIX-PMTINF-1</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <ReqdExctnDt><Dt>2026-11-30</Dt></ReqdExctnDt>
+      <XpryDt><DtTm>2026-12-01T00:00:00Z</DtTm></XpryDt>
+      <Dbtr><Nm>Debtor One</Nm></Dbtr>
+      <DbtrAcct><Id><IBAN>DE89370400440532013000</IBAN></Id></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>COBADEFFXXX</BICFI></FinInstnId></DbtrAgt>
+      <CdtTrfTx>
+        <PmtId><InstrId>CRED-INSTR-1</InstrId><EndToEndId>E2E-1</EndToEndId></PmtId>
+        <Amt><InstdAmt Ccy="EUR">10.00</InstdAmt></Amt>
+        <ChrgBr>SLEV</ChrgBr>
+        <CdtrAgt><FinInstnId><BICFI>BNPAFRPPXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr><Nm>Creditor Ltd</Nm></Cdtr>
+        <CdtrAcct><Id><IBAN>FR1420041010050500013M02606</IBAN></Id></CdtrAcct>
+      </CdtTrfTx>
+      <CdtTrfTx>
+        <PmtId><EndToEndId>E2E-1</EndToEndId></PmtId>
+        <Amt><InstdAmt Ccy="EUR">20.50</InstdAmt></Amt>
+        <ChrgBr>SLEV</ChrgBr>
+        <CdtrAgt><FinInstnId><BICFI>BNPAFRPPXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr><Nm>Creditor Ltd</Nm></Cdtr>
+        <CdtrAcct><Id><IBAN>FR1420041010050500013M02606</IBAN></Id></CdtrAcct>
+      </CdtTrfTx>
+    </PmtInf>
+    <PmtInf>
+      <PmtInfId>FIX-PMTINF-2</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <ReqdExctnDt><Dt>2026-12-02</Dt></ReqdExctnDt>
+      <Dbtr><Nm>Debtor Two</Nm></Dbtr>
+      <DbtrAcct><Id><IBAN>DE02120300000000202051</IBAN></Id></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>BYLADEM1001</BICFI></FinInstnId></DbtrAgt>
+      <CdtTrfTx>
+        <PmtId><EndToEndId>E2E-3</EndToEndId></PmtId>
+        <Amt><InstdAmt Ccy="EUR">30.00</InstdAmt></Amt>
+        <ChrgBr>SLEV</ChrgBr>
+        <CdtrAgt><FinInstnId><BICFI>BNPAFRPPXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr><Nm>Creditor Ltd</Nm></Cdtr>
+        <CdtrAcct><Id><IBAN>FR1420041010050500013M02606</IBAN></Id></CdtrAcct>
+      </CdtTrfTx>
+    </PmtInf>
+  </CdtrPmtActvtnReq>
+</Document>

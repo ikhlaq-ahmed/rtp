@@ -1,0 +1,8 @@
+# Normalise text files; keep each script's line endings right on every OS.
+* text=auto
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jar binary

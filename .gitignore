@@ -1,0 +1,41 @@
+# Build output (target/local is the -Plocal build)
+target/
+dependency-reduced-pom.xml
+.flattened-pom.xml
+
+# Local runs and the workbench: databases, FileAct folders, logs, screenshots, run history (several GB)
+sim-data/
+tools/workbench/runs/
+node_modules/
+
+# Secrets: local database and MQ credentials. Only the template is committed.
+.env
+.env.*
+!.env.example
+
+# Issue-tracker scratch space
+.scratch/*/tmp/
+
+# JVM crash and replay files
+hs_err_pid*.log
+replay_pid*.log
+*.log
+
+# Editors and IDEs
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+*.swp
+*~
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal Claude Code settings (shared ones in .claude/settings.json are committed)
+.claude/settings.local.json

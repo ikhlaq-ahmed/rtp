@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Group PART. PmtInf PMTINF-A is PART with one Payment rejected (AC04); the other Payments of PMTINF-A
+  are not listed, so nothing changes for them. PMTINF-B is accepted technically as a whole.
+-->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.002.001.03">
+  <CstmrPmtStsRpt>
+    <GrpHdr>
+      <MsgId>PAYAPP-STS-0002</MsgId>
+      <CreDtTm>2026-11-28T10:05:00</CreDtTm>
+    </GrpHdr>
+    <OrgnlGrpInfAndSts>
+      <OrgnlMsgId>0193A1B2C3D4E5F60718293A4B5C6D7E</OrgnlMsgId>
+      <OrgnlMsgNmId>pain.001.001.03</OrgnlMsgNmId>
+      <GrpSts>PART</GrpSts>
+    </OrgnlGrpInfAndSts>
+    <OrgnlPmtInfAndSts>
+      <OrgnlPmtInfId>PMTINF-A</OrgnlPmtInfId>
+      <PmtInfSts>PART</PmtInfSts>
+      <TxInfAndSts>
+        <StsId>PAYAPP-TX-0001</StsId>
+        <OrgnlInstrId>0193A1B2C3D4E5F60718293A4B5C0001</OrgnlInstrId>
+        <OrgnlEndToEndId>INV-2026-0001</OrgnlEndToEndId>
+        <TxSts>RJCT</TxSts>
+        <StsRsnInf>
+          <Rsn><Cd>AC04</Cd></Rsn>
+          <AddtlInf>Closed account number</AddtlInf>
+        </StsRsnInf>
+      </TxInfAndSts>
+    </OrgnlPmtInfAndSts>
+    <OrgnlPmtInfAndSts>
+      <OrgnlPmtInfId>PMTINF-B</OrgnlPmtInfId>
+      <PmtInfSts>ACTC</PmtInfSts>
+    </OrgnlPmtInfAndSts>
+  </CstmrPmtStsRpt>
+</Document>

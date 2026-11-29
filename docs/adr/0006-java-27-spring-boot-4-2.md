@@ -1,0 +1,3 @@
+# Java 27 and Spring Boot 4.2
+
+The plan approved Java 21 with Spring Boot 3.5. At the start of Phase 1 we moved to Java 27 (`--release 27`) and Spring Boot 4.2.0, to match the JDK provided (`C:\JAVA\jdk-27.0.1.1`) and to avoid starting a new service on a 3.x line that is close to the end of open-source support. Java 27 isn't an LTS release, and Spring Boot 4 moves to Jakarta EE 11, Jackson 3 and modular starters (for example `spring-boot-starter-flyway`). The company framework libraries must therefore support Boot 4 before their adapters can be wired in. If they don't, the fallback is to go back to Boot 3.5 and Java 21, and that should be decided before Phase 4.

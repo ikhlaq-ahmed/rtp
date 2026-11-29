@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RTP workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>RTP workbench</h1>
+      <span>Drive the debtor-side Request-to-Pay service and see what it did at every step</span>
+    </div>
+    <div class="links">
+      <span class="conn" id="conn-app"><span class="lamp">service</span></span>
+      <button class="btn small primary" id="svc-btn" type="button" hidden>Start the service</button>
+      <span class="conn" id="conn-broker"><span class="lamp">broker</span></span>
+      <span class="conn" id="conn-payapp"><span class="lamp">Payment App</span></span>
+      <button class="theme-toggle" id="theme" type="button">Dark</button>
+    </div>
+  </header>
+
+  <div class="route" aria-label="The flow, step by step">
+    <ol id="stations"></ol>
+    <div id="station-detail" class="station-detail" hidden></div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Workbench">
+    <button role="tab" data-tab="scenarios" aria-selected="true">Scenarios</button>
+    <button role="tab" data-tab="generate" aria-selected="false">Generate pain.013</button>
+    <button role="tab" data-tab="payapp" aria-selected="false">Payment App</button>
+    <button role="tab" data-tab="live" aria-selected="false">Live</button>
+    <button role="tab" data-tab="inspect" aria-selected="false">Inspect</button>
+    <button role="tab" data-tab="reconciliation" aria-selected="false">Reconciliation</button>
+    <button role="tab" data-tab="lifecycle" aria-selected="false">Lifecycle</button>
+    <button role="tab" data-tab="metrics" aria-selected="false">Metrics</button>
+    <button role="tab" data-tab="database" aria-selected="false">Database</button>
+    <button role="tab" data-tab="perf" aria-selected="false">Performance</button>
+    <button role="tab" data-tab="resilience" aria-selected="false">Resilience</button>
+    <button role="tab" data-tab="control" aria-selected="false">Control</button>
+    <button role="tab" data-tab="architecture" aria-selected="false">Architecture</button>
+    <button role="tab" data-tab="explain" aria-selected="false">How it works</button>
+  </nav>
+
+  <div class="layout">
+    <main>
+      <section id="tab-scenarios" role="tabpanel"></section>
+      <section id="tab-generate" role="tabpanel" hidden></section>
+      <section id="tab-payapp" role="tabpanel" hidden></section>
+      <section id="tab-inspect" role="tabpanel" hidden></section>
+      <section id="tab-perf" role="tabpanel" hidden></section>
+      <section id="tab-resilience" role="tabpanel" hidden></section>
+      <section id="tab-control" role="tabpanel" hidden></section>
+      <section id="tab-live" role="tabpanel" hidden></section>
+      <section id="tab-metrics" role="tabpanel" hidden></section>
+      <section id="tab-database" role="tabpanel" hidden></section>
+      <section id="tab-architecture" role="tabpanel" hidden></section>
+      <section id="tab-reconciliation" role="tabpanel" hidden></section>
+      <section id="tab-lifecycle" role="tabpanel" hidden></section>
+      <section id="tab-explain" role="tabpanel" hidden></section>
+    </main>
+    <aside class="feed" aria-label="What just happened">
+      <h3>What just happened</h3>
+      <ol id="feed"></ol>
+    </aside>
+  </div>
+
+  <dialog id="viewer">
+    <header>
+      <h3 id="viewer-title">Message</h3>
+      <div class="actions">
+        <button class="btn small" id="viewer-copy" type="button">Copy XML</button>
+        <button class="btn small" id="viewer-close" type="button">Close</button>
+      </div>
+    </header>
+    <pre class="xml" id="viewer-body"></pre>
+  </dialog>
+
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

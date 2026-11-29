@@ -1,0 +1,3 @@
+# The delta reporter is the only producer of Status Reports
+
+The Decision step only updates an RTP's `current_status`; it never writes a pain.014. A scheduled delta reporter sends one Status Report covering every RTP whose `current_status` differs from its `last_reported_status`. In a single DB transaction it builds the pain.014, writes it to the outbox and advances `last_reported_status`. If the Decision step also wrote a pain.014 to the outbox, the first Decision would be reported twice. The cost is that the creditor waits up to one reporter interval (1 minute by default) for the first response.
